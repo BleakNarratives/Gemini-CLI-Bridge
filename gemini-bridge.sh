@@ -1,6 +1,6 @@
 #!/bin/bash
 # gemini-bridge.sh
-# Platform-agnostic bridge to Gemini CLI for Bash/Termux
+# Platform-agnostic bridge to Gemini CLI for Bash/Termux v2.0
 
 gemini() {
     # Detect Log Directory (Shared between platforms if possible)
@@ -23,7 +23,6 @@ gemini() {
     echo "$TIMESTAMP - START TURN - $USER_NAME - $CURRENT_DIR" >> "$LOG_FILE"
     
     # Execute Gemini
-    # Check for vibe or standard gemini
     if command -v vibe &> /dev/null; then
         vibe "$@"
     elif command -v gemini &> /dev/null; then
@@ -40,8 +39,18 @@ gemini() {
     echo "$TIMESTAMP - END TURN - $USER_NAME - Last command exit code: $EXIT_CODE" >> "$LOG_FILE"
 }
 
+gemconnect() {
+    if [ -z "$1" ]; then
+        echo "Usage: gemconnect <user@ip-or-hostname>"
+        return 1
+    fi
+    echo ">> Establishing secure bridge to $1..."
+    ssh "$1"
+}
+
 # Aliases for parity
 alias gembridge='echo "Clipboard monitoring is platform-specific. Use the PowerShell bridge on Windows."'
 alias gclip='gembridge'
+alias gcon='gemconnect'
 
-echo "☮️  Gemini Bridge Loaded (Bash). Use 'gemini' for logged CLI sessions. ☮️"
+echo "☮️  Gemini Bridge v2 Loaded (Bash). Functions: gemini, gemconnect (gcon). ☮️"

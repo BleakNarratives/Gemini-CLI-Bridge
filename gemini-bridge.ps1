@@ -1,5 +1,5 @@
 # C:\Users\Thumper\Desktop\New folder\gemini-bridge.ps1
-# Bridge to Gemini CLI for PowerShell
+# Bridge to Gemini CLI for PowerShell v2.0
 
 function gemini {
     <#
@@ -48,7 +48,6 @@ function gemini {
     Add-Content -Path $logFile -Value $endMsg
 }
 
-# Optional: Watcher for clipboard (based on gemini_bridge.py concept)
 function Watch-GeminiClipboard {
     param([int]$Interval = 3)
     Write-Host ">> Monitoring clipboard for Gemini context. Press Ctrl+C to stop." -ForegroundColor Cyan
@@ -63,8 +62,23 @@ function Watch-GeminiClipboard {
     }
 }
 
+function gemconnect {
+    <#
+    .SYNOPSIS
+        Quick launch an SSH connection to other bridge devices.
+    #>
+    param([string]$Target)
+    if (-not $Target) {
+        Write-Host "Usage: gemconnect <user@ip-or-hostname>" -ForegroundColor Cyan
+        return
+    }
+    Write-Host ">> Establishing secure bridge to $Target..." -ForegroundColor Green
+    ssh $Target
+}
+
 # Aliases
 Set-Alias -Name gembridge -Value Watch-GeminiClipboard
 Set-Alias -Name gclip -Value Watch-GeminiClipboard
+Set-Alias -Name gcon -Value gemconnect
 
-Write-Host "☮️  Gemini Bridge Loaded. Use 'gemini' for logged CLI sessions or 'gembridge' to monitor clipboard. ☮️" -ForegroundColor Yellow
+Write-Host "☮️  Gemini Bridge v2 Loaded. Functions: gemini, gembridge, gemconnect (gcon). ☮️" -ForegroundColor Yellow
